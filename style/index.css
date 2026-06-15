@@ -1,2 +1,437 @@
-@import url(global.css);
-@import url(layout.css);
+@import url("./global.css");
+@import url("./layout.css");
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    font: var(--text-sm);
+    transition: color 160ms ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+    color: var(--text-highlight);
+}
+
+.back-link:focus-visible {
+    border-radius: 0.25rem;
+    outline: 2px solid var(--stroke-highlight);
+    outline-offset: 0.25rem;
+}
+
+.form-heading {
+    margin-bottom: 3rem;
+}
+
+.form-heading h1 {
+    margin-bottom: 0.5rem;
+    font: var(--heading-1);
+}
+
+.enrollment-form {
+    display: grid;
+    gap: 3rem;
+}
+
+.enrollment-form fieldset {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.enrollment-form legend {
+    font: 600 1rem/1.25 var(--font-family);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+}
+
+.address-grid {
+    grid-template-columns: 2fr 1fr;
+}
+
+.span-2 {
+    grid-column: 1 / -1;
+}
+
+.input-wrapper {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.input-wrapper label,
+.label-text {
+    color: var(--text-secondary);
+    font: var(--text-sm);
+}
+
+input:not([type="file"]):not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--stroke-default);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-primary);
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+input:not([type="file"]):not([type="radio"]):not([type="checkbox"]),
+select {
+    height: 3rem;
+    padding: 0 1rem;
+}
+
+textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+    padding: 0.75rem 1rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-tertiary);
+}
+
+input:not([type="file"]):not([type="radio"]):not([type="checkbox"]):focus,
+select:focus,
+textarea:focus {
+    border-color: var(--stroke-highlight);
+    box-shadow: var(--shadow-focus);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background-color: var(--surface-disabled);
+    color: var(--text-tertiary);
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.field-hint {
+    margin-top: -0.35rem;
+    color: var(--text-tertiary);
+    font: var(--text-xs);
+}
+
+#email:invalid:not(:placeholder-shown) {
+    border-color: var(--semantic-error);
+}
+
+#email:invalid:not(:placeholder-shown):focus {
+    border-color: var(--semantic-error);
+    box-shadow: 0 0 0 0.25rem rgb(220 38 38 / 0.12);
+}
+
+.error-message {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: -0.35rem;
+    color: var(--semantic-error);
+    font: var(--text-xs);
+}
+
+#email:invalid:not(:placeholder-shown) + .error-message {
+    display: flex;
+}
+
+.error-message img {
+    width: 1rem;
+    height: 1rem;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    appearance: none;
+    padding-right: 3rem;
+    background-image: url("../Assets/Icons/arrow-down-01.svg");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    cursor: pointer;
+}
+
+input[type="date"] {
+    color: var(--text-secondary);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+}
+
+.upload-control {
+    position: relative;
+}
+
+.upload-control input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.upload-area {
+    display: grid;
+    min-height: 10rem;
+    place-items: center;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border: 1px dashed var(--stroke-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-tertiary);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+
+.upload-area img {
+    width: 3rem;
+    height: 3rem;
+}
+
+.upload-area:hover,
+.upload-control:focus-within .upload-area {
+    border-color: var(--stroke-highlight);
+    box-shadow: var(--shadow-focus);
+    color: var(--text-highlight);
+}
+
+.option-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.shift-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sports-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.option-card {
+    position: relative;
+    min-width: 0;
+}
+
+.option-card input {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.option-card label {
+    position: relative;
+    display: flex;
+    min-height: 8rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--stroke-default);
+    border-radius: var(--radius-sm);
+    background: var(--surface-primary);
+    color: var(--text-primary);
+    font: 500 1rem/1.25 var(--font-family);
+    text-align: center;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.option-card label::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--stroke-default);
+    border-radius: 50%;
+    background: var(--surface-primary);
+}
+
+.option-card label::after {
+    content: "";
+    position: absolute;
+    top: 0.94rem;
+    left: 0.88rem;
+    width: 0.5rem;
+    height: 0.28rem;
+    border-left: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    transform: rotate(-45deg);
+}
+
+.option-card img {
+    width: 3rem;
+    height: 3rem;
+    object-fit: contain;
+}
+
+.option-card input:hover + label,
+.option-card input:focus-visible + label {
+    border-color: var(--stroke-highlight);
+    box-shadow: var(--shadow-focus);
+}
+
+.option-card input:checked + label {
+    border-color: var(--stroke-highlight);
+    box-shadow: 0 0 0 1px var(--stroke-highlight);
+}
+
+.option-card input:checked + label::before {
+    border-color: var(--stroke-highlight);
+    background: var(--stroke-highlight);
+}
+
+.option-card input:checked + label::after {
+    border-color: var(--surface-primary);
+}
+
+.terms-wrapper {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    color: var(--text-secondary);
+    font: var(--text-sm);
+}
+
+.terms-checkbox {
+    appearance: none;
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    border: 1px solid var(--stroke-default);
+    border-radius: 0.25rem;
+    background: var(--surface-primary);
+    cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.terms-checkbox::after {
+    content: "";
+    position: absolute;
+    top: 0.32rem;
+    left: 0.28rem;
+    width: 0.55rem;
+    height: 0.3rem;
+    border-left: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    transform: rotate(-45deg);
+}
+
+.terms-checkbox:focus-visible {
+    border-color: var(--stroke-highlight);
+    box-shadow: var(--shadow-focus);
+}
+
+.terms-checkbox:checked {
+    border-color: var(--stroke-highlight);
+    background: var(--stroke-highlight);
+}
+
+.terms-checkbox:checked::after {
+    border-color: var(--surface-primary);
+}
+
+.terms-wrapper a {
+    color: var(--text-highlight);
+    font-weight: 500;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font: 600 1rem/1.5 var(--font-family);
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.button:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+.button-secondary {
+    border: 1px solid var(--stroke-highlight);
+    background: var(--surface-primary);
+    color: var(--text-highlight);
+}
+
+.button-secondary:hover {
+    background: #fff4ec;
+}
+
+.button-primary {
+    border: 1px solid var(--text-highlight);
+    background: var(--text-highlight);
+    color: var(--surface-primary);
+}
+
+.button-primary:hover {
+    border-color: #c73510;
+    background: #c73510;
+}
+
+@media (max-width: 560px) {
+    .form-heading {
+        margin-bottom: 2.5rem;
+    }
+
+    .enrollment-form {
+        gap: 2.5rem;
+    }
+
+    .form-grid,
+    .address-grid,
+    .shift-grid,
+    .sports-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .span-2 {
+        grid-column: auto;
+    }
+
+    .option-card label {
+        min-height: 7rem;
+    }
+
+    .actions {
+        flex-direction: column-reverse;
+    }
+
+    .button {
+        width: 100%;
+    }
+}

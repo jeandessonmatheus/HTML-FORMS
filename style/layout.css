@@ -1,54 +1,129 @@
-#app{
-    display: grid;
-    grid-template-columns: 51.25% 48.75%;
-
+#app {
     height: 100vh;
     overflow: hidden;
 }
 
-main{
-    overflow: auto;
+.main-container {
+    display: grid;
+    grid-template-columns: 1fr 500px;
+    min-height: 100vh;
+    height: 100%;
+}
+
+main {
+    display: flex;
+    justify-content: flex-end;
     padding: 4rem;
+    background: var(--surface-primary);
+    overflow-y: auto;
+}
 
-    & .main-container{
-      max-width: 33rem;  
-      margin-left: auto;
+.form-shell {
+    width: 100%;
+    max-width: 33rem;
+}
+
+aside {
+    display: flex;
+    justify-content: flex-start;
+    padding: 4rem;
+    background: var(--surface-secondary);
+    overflow: hidden;
+}
+
+.aside-container {
+    width: 100%;
+    max-width: 31rem;
+}
+
+.aside-container header {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.brand-logo {
+    width: 11.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.aside-container h2 {
+    max-width: 27rem;
+    font: var(--heading-2);
+}
+
+.aside-container h2 span {
+    color: var(--text-highlight);
+}
+
+.aside-container p {
+    max-width: 27rem;
+}
+
+.hero-illustration {
+    width: 100%;
+    margin-top: 2rem;
+}
+
+@media (max-width: 1080px) {
+    .main-container {
+        grid-template-columns: 1fr 420px;
     }
 
-    & .back{
-        display: flex;
-        align-items: center;
-        gap: .5rem;
-        margin-bottom: 1.5rem;
-    }
-
-    & h1 {
-        font: 600 1.5rem/1.25 var(--font-family);
-        margin-bottom: .5rem;
+    main,
+    aside {
+        padding: 3rem;
     }
 }
 
-aside{
-    background-color: var(--surface-secondary);
-    padding: 4rem;
-
-
-    & .aside-container{
-        max-width: 31rem;
-
-        & >img{
-           margin-top: 2rem;
-        }
-        
+@media (max-width: 900px) {
+    body {
+        overflow: auto;
     }
 
-    & h2{
-        font: 600 2.5rem/1.25 var(--font-family);
-        margin-bottom: .5rem;
-       
-        & span{
-            color: var(--text-highlight);
-        }
+    #app {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .main-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    main {
+        justify-content: center;
+        padding: 2.5rem 1.5rem 3rem;
+        overflow: visible;
+    }
+
+    aside {
+        justify-content: center;
+        padding: 2.5rem 1.5rem;
+        overflow: visible;
+    }
+
+    .aside-container {
+        max-width: 33rem;
+    }
+
+    .aside-container h2 {
+        font-size: 2rem;
+    }
+
+    .hero-illustration {
+        max-width: 26rem;
+        margin-inline: auto;
     }
 }
 
+@media (max-width: 560px) {
+    main,
+    aside {
+        padding-inline: 1rem;
+    }
+
+    .aside-container h2 {
+        font-size: 1.75rem;
+    }
+}

@@ -1,91 +1,410 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estrelas do Amanhã</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estrelas da Manhã</title>
-
-    <link rel="stylesheet" href="/style/index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style/index.css" />
+  </head>
+  <body>
     <div id="app">
+      <div class="main-container">
         <main>
-            <div class="main-container">
-                <div class="back">
-                    <img src="Assets/Icons/arrow-left-02.svg" alt="icone voltar">
-                    <span>Voltar</span>
+          <div class="form-shell">
+            <a
+              class="back-link"
+              href="#"
+              aria-label="Voltar para a pagina anterior"
+            >
+              <img src="./Assets/Icons/arrow-left-02.svg" alt="" />
+              <span>Voltar</span>
+            </a>
+
+            <header class="form-heading">
+              <h1>Formulário de matrícula</h1>
+              <p>
+                Preencha os dados abaixo para matricular seu filho na escola de
+                educação infantil Estrelas do Amanhã.
+              </p>
+            </header>
+
+            <form class="enrollment-form" action="#" method="post">
+              <fieldset>
+                <legend>Informações da criança</legend>
+
+                <div class="form-grid">
+                  <div class="input-wrapper span-2">
+                    <label for="child-name">Nome completo</label>
+                    <input
+                      id="child-name"
+                      name="child-name"
+                      type="text"
+                      value="Maria Luiza Alves"
+                      placeholder="Qual o nome da criança"
+                      autofocus
+                      required
+                    />
+                  </div>
+
+                  <div class="input-wrapper">
+                    <label for="birthdate">Data de nascimento</label>
+                    <input
+                      id="birthdate"
+                      name="birthdate"
+                      type="date"
+                      lang="pt-BR"
+                      value="2019-05-06"
+                      required
+                    />
+                  </div>
+
+                  <div class="input-wrapper select-wrapper">
+                    <label for="gender">Sexo</label>
+                    <select id="gender" name="gender" required>
+                      <option value="" disabled>Selecione</option>
+                      <option value="female" selected>Feminino</option>
+                      <option value="male">Masculino</option>
+                      <option value="not-informed">
+                        Prefiro não responder
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="input-wrapper span-2">
+                    <label for="medical-info">Informações médicas</label>
+                    <textarea
+                      id="medical-info"
+                      name="medical-info"
+                      placeholder="A criança possui alguma condição médica que a escola deve estar ciente? Se sim, especifique."
+                    >
+Ela tem alergia a glúten</textarea
+                    >
+                  </div>
+
+                  <div class="input-wrapper span-2">
+                    <label for="birth-certificate"
+                      >Certidão de nascimento</label
+                    >
+                    <div class="upload-control">
+                      <input
+                        id="birth-certificate"
+                        name="birth-certificate"
+                        type="file"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                      />
+                      <label class="upload-area" for="birth-certificate">
+                        <img src="./Assets/Icons/cloud-upload.svg" alt="" />
+                        <span>Clique aqui para selecionar os arquivos</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Endereço residencial</legend>
+
+                <div class="form-grid address-grid">
+                  <div class="input-wrapper span-2">
+                    <label for="zip-code">CEP</label>
+                    <input
+                      id="zip-code"
+                      name="zip-code"
+                      type="text"
+                      inputmode="numeric"
+                      value="01234-567"
+                      placeholder="00000-000"
+                      required
+                    />
+                  </div>
+
+                  <div class="input-wrapper">
+                    <label for="street">Rua</label>
+                    <input
+                      id="street"
+                      name="street"
+                      type="text"
+                      value="Rua das Flores"
+                      placeholder="Nome da rua"
+                      disabled
+                    />
+                  </div>
+
+                  <div class="input-wrapper">
+                    <label for="number">Número</label>
+                    <input
+                      id="number"
+                      name="number"
+                      type="text"
+                      value="123"
+                      placeholder="Nº"
+                      required
+                    />
+                  </div>
+
+                  <div class="input-wrapper">
+                    <label for="city">Cidade</label>
+                    <input
+                      id="city"
+                      name="city"
+                      type="text"
+                      value="São Paulo"
+                      placeholder="Cidade"
+                      disabled
+                    />
+                  </div>
+
+                  <div class="input-wrapper">
+                    <label for="state">Estado</label>
+                    <input
+                      id="state"
+                      name="state"
+                      type="text"
+                      value="SP"
+                      placeholder="UF"
+                      maxlength="2"
+                      disabled
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Informações do responsável</legend>
+
+                <div class="form-grid">
+                  <div class="input-wrapper span-2">
+                    <label for="guardian-name">Nome do responsável</label>
+                    <input
+                      id="guardian-name"
+                      name="guardian-name"
+                      type="text"
+                      value="Miguel Roberto Alves"
+                      placeholder="Nome completo"
+                      required
+                    />
+                    <p class="field-hint">
+                      Principal responsável legal e contato de emergência
+                    </p>
+                  </div>
+
+                  <div class="input-wrapper span-2">
+                    <label for="phone">Telefone</label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      value="(10) 9 8765-4321"
+                      placeholder="(00) 00000-0000"
+                      required
+                    />
+                  </div>
+
+                  <div class="input-wrapper span-2">
+                    <label for="email">E-mail</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value="papaileadgall123@GMAIL.COM"
+                      placeholder="email@exemplo.com"
+                      aria-describedby="email-error"
+                      required
+                    />
+                    <p class="error-message" id="email-error">
+                      <img src="./Assets/Icons/alert-circle.svg" alt="" />
+                      <span>Insira um e-mail válido</span>
+                    </p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Opções de matrícula</legend>
+
+                <div class="input-wrapper">
+                  <span class="label-text">Turno de estudo</span>
+
+                  <div class="option-grid shift-grid">
+                    <div class="option-card">
+                      <input
+                        id="shift-morning"
+                        type="radio"
+                        name="study-shift"
+                        value="morning"
+                        required
+                      />
+                      <label for="shift-morning">
+                        <img src="./Assets/Icons/sun-02 (1).svg" alt="" />
+                        <span>Manhã</span>
+                      </label>
+                    </div>
+
+                    <div class="option-card">
+                      <input
+                        id="shift-afternoon"
+                        type="radio"
+                        name="study-shift"
+                        value="afternoon"
+                      />
+                      <label for="shift-afternoon">
+                        <img src="./Assets/Icons/sun-cloud-02 (1).svg" alt="" />
+                        <span>Tarde</span>
+                      </label>
+                    </div>
+                  </div>
                 </div>
 
-                <h1>Formulario de Matricula</h1>
-                <p>Preencha os dados abaixo para matricular seu filho na escola de educação infantil Estrelas do Amanhã.</p>
+                <div class="input-wrapper">
+                  <span class="label-text"
+                    >Em qual esporte você gostaria de inscrever seu filho?</span
+                  >
 
-                <form>
-                    <fieldset class="child-info">
-                        <legend>Informações da criança</legend>
+                  <div class="option-grid sports-grid">
+                    <div class="option-card">
+                      <input
+                        id="sport-football"
+                        type="checkbox"
+                        name="sports"
+                        value="football"
+                      />
+                      <label for="sport-football">
+                        <img src="./Assets/Icons/football (1).svg" alt="" />
+                        <span>Futebol</span>
+                      </label>
+                    </div>
 
-                        <div class="input-wrapper">
-                            <label for="fullname">Nome completo</label>
-                            <input id="fullname" type="text" placeholder="Qual o nome da criança">
-                        </div>
+                    <div class="option-card">
+                      <input
+                        id="sport-basketball"
+                        type="checkbox"
+                        name="sports"
+                        value="basketball"
+                      />
+                      <label for="sport-basketball">
+                        <img
+                          src="./Assets/Icons/basketball-02 (1).svg"
+                          alt=""
+                        />
+                        <span>Basquete</span>
+                      </label>
+                    </div>
 
-                        <div class="input-wrapper">
-                            <label for="birthdate">Data de nascimento</label>
-                            <input id="birthdate" type="date" lang="pt-br">
-                        </div>
+                    <div class="option-card">
+                      <input
+                        id="sport-swimming"
+                        type="checkbox"
+                        name="sports"
+                        value="swimming"
+                      />
+                      <label for="sport-swimming">
+                        <img src="./Assets/Icons/swimming (1).svg" alt="" />
+                        <span>Natação</span>
+                      </label>
+                    </div>
 
-                        <div class="select-wrapper">
-                            <label for="gender">Sexo</label>
-                            <select name="gender" id="gender">
-                                <option value="feminino">Feminino</option>
-                                <option value="masculino">Masculino</option>
-                                <option value="na">prefiro não responder</option>
-                            </select>
-                        </div>
+                    <div class="option-card">
+                      <input
+                        id="sport-yoga"
+                        type="checkbox"
+                        name="sports"
+                        value="yoga"
+                      />
+                      <label for="sport-yoga">
+                        <img src="./Assets/Icons/yoga-02 (1).svg" alt="" />
+                        <span>Yoga</span>
+                      </label>
+                    </div>
 
-                        <div class="textarea-wrapper">
-                            <label for="medical-info">Informações médicas</label>
-                            <textarea id="medical-info" name="medical-info" cols="30" rows="10" placeholder="A criança possui alguma condeição medica que a escola deve estar ciente? se sim, especifique."></textarea>
-                        </div>
-                    
-                        <div class="droparea-wrapper">
-                            <input type="file" id="birth-file" name="birth-file">
-                            <img src="Assets/Icons/cloud-upload.svg" alt="icone de upload">
-                            <p>Clique aqui para<br>selecionar os arquivos</p>
-                        </div>
-                    
-                    </fieldset>
-                </form>
-            </div>
+                    <div class="option-card">
+                      <input
+                        id="sport-volleyball"
+                        type="checkbox"
+                        name="sports"
+                        value="volleyball"
+                      />
+                      <label for="sport-volleyball">
+                        <img src="./Assets/Icons/volleyball (1).svg" alt="" />
+                        <span>Vôlei</span>
+                      </label>
+                    </div>
+
+                    <div class="option-card">
+                      <input
+                        id="sport-boxing"
+                        type="checkbox"
+                        name="sports"
+                        value="boxing"
+                      />
+                      <label for="sport-boxing">
+                        <img
+                          src="./Assets/Icons/boxing-glove-01 (1).svg"
+                          alt=""
+                        />
+                        <span>Boxe</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="terms-wrapper">
+                <input
+                  class="terms-checkbox"
+                  id="terms"
+                  name="terms"
+                  type="checkbox"
+                  required
+                />
+                <p>
+                  Declaro que li e concordo com os
+                  <a href="#">Termos e Condições</a> e com a
+                  <a href="#">Política de Privacidade</a> da escola.
+                </p>
+              </div>
+
+              <div class="actions">
+                <button class="button button-secondary" type="button">
+                  Salvar respostas
+                </button>
+                <button class="button button-primary" type="submit">
+                  Fazer matrícula
+                </button>
+              </div>
+            </form>
+          </div>
         </main>
-        
-        
+
         <aside>
-            <div class="aside-container">
-                <header>
-                    <img src="Assets/logo.svg" alt="logo da escola de educação infantil estrelas do amanhã">
-                    <h2>Porque cada momento de 
-                        <span>
-                            aprendizado
-                        </span>
-                        conta
-                    </h2>
-                    <p>
-                        Inscreva seu filho em nossa escola e veja-o florescer em um ambiente acolhedor, seguro e estimulante.
-                    </p>
-                </header>
+          <div class="aside-container">
+            <header>
+              <img
+                class="brand-logo"
+                src="./Assets/logo.svg"
+                alt="Estrelas do Amanhã"
+              />
+              <h2>Porque cada momento de <span>aprendizado</span> conta</h2>
+              <p>
+                Inscreva seu filho em nossa escola e veja-o florescer em um
+                ambiente acolhedor, seguro e estimulante.
+              </p>
+            </header>
 
-                <img src="Assets/illustration.svg" alt="ilustração  de professora e crianças">
-            </div>
+            <img
+              class="hero-illustration"
+              src="./Assets/Illustration.svg"
+              alt="Ilustração de professora com crianças"
+            />
+          </div>
         </aside>
-
-        
-
+      </div>
     </div>
-</body>
+  </body>
 </html>
