@@ -3,408 +3,655 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Estrelas do Amanhã</title>
+    <title>Festivite - Criador de convites</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Leckerli+One&family=Open+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style/index.css" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body>
-    <div id="app">
-      <div class="main-container">
-        <main>
-          <div class="form-shell">
-            <a
-              class="back-link"
-              href="#"
-              aria-label="Voltar para a pagina anterior"
-            >
-              <img src="./Assets/Icons/arrow-left-02.svg" alt="" />
-              <span>Voltar</span>
-            </a>
 
-            <header class="form-heading">
-              <h1>Formulário de matrícula</h1>
-              <p>
-                Preencha os dados abaixo para matricular seu filho na escola de
-                educação infantil Estrelas do Amanhã.
-              </p>
-            </header>
+  <body data-invite-style="dark">
+    <div class="app">
+      <aside class="preview-card" aria-label="Prévia do convite Festivite">
+        <div class="preview-copy">
+          <span class="brand-icon" aria-hidden="true">🎉</span>
+          <h1>Festivite</h1>
+          <p>Crie um convite digital para o seu evento</p>
+        </div>
 
-            <form class="enrollment-form" action="#" method="post">
-              <fieldset>
-                <legend>Informações da criança</legend>
+        <div class="cake-scene" aria-hidden="true">
+          <div class="candle">
+            <span></span>
+          </div>
+          <div class="cake">
+            <span class="cake-top"></span>
+            <span class="cake-layer red"></span>
+            <span class="cake-layer yellow"></span>
+            <span class="cake-layer green"></span>
+            <span class="cake-layer blue"></span>
+          </div>
+          <div class="plate"></div>
+        </div>
+      </aside>
 
-                <div class="form-grid">
-                  <div class="input-wrapper span-2">
-                    <label for="child-name">Nome completo</label>
-                    <input
-                      id="child-name"
-                      name="child-name"
-                      type="text"
-                      value="Maria Luiza Alves"
-                      placeholder="Qual o nome da criança"
-                      autofocus
-                      required
-                    />
-                  </div>
+      <main class="form-panel">
+        <form id="invite-form" novalidate>
+          <h2>Crie seu convite</h2>
 
-                  <div class="input-wrapper">
-                    <label for="birthdate">Data de nascimento</label>
-                    <input
-                      id="birthdate"
-                      name="birthdate"
-                      type="date"
-                      lang="pt-BR"
-                      value="2019-05-06"
-                      required
-                    />
-                  </div>
+          <fieldset class="form-section">
+            <legend>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M8 2v4M16 2v4M4 9h16M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+                />
+              </svg>
+              Sobre o evento
+            </legend>
 
-                  <div class="input-wrapper select-wrapper">
-                    <label for="gender">Sexo</label>
-                    <select id="gender" name="gender" required>
-                      <option value="" disabled>Selecione</option>
-                      <option value="female" selected>Feminino</option>
-                      <option value="male">Masculino</option>
-                      <option value="not-informed">
-                        Prefiro não responder
-                      </option>
-                    </select>
-                  </div>
+            <div class="field">
+              <label for="event-title">Título</label>
+              <input
+                id="event-title"
+                name="event-title"
+                type="text"
+                placeholder="Nome do evento"
+                required
+                data-error="Informe o título do evento."
+              />
+              <p class="error-message" aria-live="polite"></p>
+            </div>
 
-                  <div class="input-wrapper span-2">
-                    <label for="medical-info">Informações médicas</label>
-                    <textarea
-                      id="medical-info"
-                      name="medical-info"
-                      placeholder="A criança possui alguma condição médica que a escola deve estar ciente? Se sim, especifique."
-                    >
-Ela tem alergia a glúten</textarea
-                    >
-                  </div>
-
-                  <div class="input-wrapper span-2">
-                    <label for="birth-certificate"
-                      >Certidão de nascimento</label
-                    >
-                    <div class="upload-control">
-                      <input
-                        id="birth-certificate"
-                        name="birth-certificate"
-                        type="file"
-                        accept=".pdf,.jpg,.jpeg,.png"
-                      />
-                      <label class="upload-area" for="birth-certificate">
-                        <img src="./Assets/Icons/cloud-upload.svg" alt="" />
-                        <span>Clique aqui para selecionar os arquivos</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </fieldset>
-
-              <fieldset>
-                <legend>Endereço residencial</legend>
-
-                <div class="form-grid address-grid">
-                  <div class="input-wrapper span-2">
-                    <label for="zip-code">CEP</label>
-                    <input
-                      id="zip-code"
-                      name="zip-code"
-                      type="text"
-                      inputmode="numeric"
-                      value="01234-567"
-                      placeholder="00000-000"
-                      required
-                    />
-                  </div>
-
-                  <div class="input-wrapper">
-                    <label for="street">Rua</label>
-                    <input
-                      id="street"
-                      name="street"
-                      type="text"
-                      value="Rua das Flores"
-                      placeholder="Nome da rua"
-                      disabled
-                    />
-                  </div>
-
-                  <div class="input-wrapper">
-                    <label for="number">Número</label>
-                    <input
-                      id="number"
-                      name="number"
-                      type="text"
-                      value="123"
-                      placeholder="Nº"
-                      required
-                    />
-                  </div>
-
-                  <div class="input-wrapper">
-                    <label for="city">Cidade</label>
-                    <input
-                      id="city"
-                      name="city"
-                      type="text"
-                      value="São Paulo"
-                      placeholder="Cidade"
-                      disabled
-                    />
-                  </div>
-
-                  <div class="input-wrapper">
-                    <label for="state">Estado</label>
-                    <input
-                      id="state"
-                      name="state"
-                      type="text"
-                      value="SP"
-                      placeholder="UF"
-                      maxlength="2"
-                      disabled
-                    />
-                  </div>
-                </div>
-              </fieldset>
-
-              <fieldset>
-                <legend>Informações do responsável</legend>
-
-                <div class="form-grid">
-                  <div class="input-wrapper span-2">
-                    <label for="guardian-name">Nome do responsável</label>
-                    <input
-                      id="guardian-name"
-                      name="guardian-name"
-                      type="text"
-                      value="Miguel Roberto Alves"
-                      placeholder="Nome completo"
-                      required
-                    />
-                    <p class="field-hint">
-                      Principal responsável legal e contato de emergência
-                    </p>
-                  </div>
-
-                  <div class="input-wrapper span-2">
-                    <label for="phone">Telefone</label>
-                    <input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      value="(10) 9 8765-4321"
-                      placeholder="(00) 00000-0000"
-                      required
-                    />
-                  </div>
-
-                  <div class="input-wrapper span-2">
-                    <label for="email">E-mail</label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value="papaileadgall123@GMAIL.COM"
-                      placeholder="email@exemplo.com"
-                      aria-describedby="email-error"
-                      required
-                    />
-                    <p class="error-message" id="email-error">
-                      <img src="./Assets/Icons/alert-circle.svg" alt="" />
-                      <span>Insira um e-mail válido</span>
-                    </p>
-                  </div>
-                </div>
-              </fieldset>
-
-              <fieldset>
-                <legend>Opções de matrícula</legend>
-
-                <div class="input-wrapper">
-                  <span class="label-text">Turno de estudo</span>
-
-                  <div class="option-grid shift-grid">
-                    <div class="option-card">
-                      <input
-                        id="shift-morning"
-                        type="radio"
-                        name="study-shift"
-                        value="morning"
-                        required
-                      />
-                      <label for="shift-morning">
-                        <img src="./Assets/Icons/sun-02 (1).svg" alt="" />
-                        <span>Manhã</span>
-                      </label>
-                    </div>
-
-                    <div class="option-card">
-                      <input
-                        id="shift-afternoon"
-                        type="radio"
-                        name="study-shift"
-                        value="afternoon"
-                      />
-                      <label for="shift-afternoon">
-                        <img src="./Assets/Icons/sun-cloud-02 (1).svg" alt="" />
-                        <span>Tarde</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="input-wrapper">
-                  <span class="label-text"
-                    >Em qual esporte você gostaria de inscrever seu filho?</span
-                  >
-
-                  <div class="option-grid sports-grid">
-                    <div class="option-card">
-                      <input
-                        id="sport-football"
-                        type="checkbox"
-                        name="sports"
-                        value="football"
-                      />
-                      <label for="sport-football">
-                        <img src="./Assets/Icons/football (1).svg" alt="" />
-                        <span>Futebol</span>
-                      </label>
-                    </div>
-
-                    <div class="option-card">
-                      <input
-                        id="sport-basketball"
-                        type="checkbox"
-                        name="sports"
-                        value="basketball"
-                      />
-                      <label for="sport-basketball">
-                        <img
-                          src="./Assets/Icons/basketball-02 (1).svg"
-                          alt=""
-                        />
-                        <span>Basquete</span>
-                      </label>
-                    </div>
-
-                    <div class="option-card">
-                      <input
-                        id="sport-swimming"
-                        type="checkbox"
-                        name="sports"
-                        value="swimming"
-                      />
-                      <label for="sport-swimming">
-                        <img src="./Assets/Icons/swimming (1).svg" alt="" />
-                        <span>Natação</span>
-                      </label>
-                    </div>
-
-                    <div class="option-card">
-                      <input
-                        id="sport-yoga"
-                        type="checkbox"
-                        name="sports"
-                        value="yoga"
-                      />
-                      <label for="sport-yoga">
-                        <img src="./Assets/Icons/yoga-02 (1).svg" alt="" />
-                        <span>Yoga</span>
-                      </label>
-                    </div>
-
-                    <div class="option-card">
-                      <input
-                        id="sport-volleyball"
-                        type="checkbox"
-                        name="sports"
-                        value="volleyball"
-                      />
-                      <label for="sport-volleyball">
-                        <img src="./Assets/Icons/volleyball (1).svg" alt="" />
-                        <span>Vôlei</span>
-                      </label>
-                    </div>
-
-                    <div class="option-card">
-                      <input
-                        id="sport-boxing"
-                        type="checkbox"
-                        name="sports"
-                        value="boxing"
-                      />
-                      <label for="sport-boxing">
-                        <img
-                          src="./Assets/Icons/boxing-glove-01 (1).svg"
-                          alt=""
-                        />
-                        <span>Boxe</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </fieldset>
-
-              <div class="terms-wrapper">
+            <div class="field-grid">
+              <div class="field">
+                <label for="event-start">Início</label>
                 <input
-                  class="terms-checkbox"
+                  id="event-start"
+                  name="event-start"
+                  type="datetime-local"
+                  required
+                  data-error="Informe a data e hora de início."
+                />
+                <p class="error-message" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="event-end">Fim</label>
+                <input
+                  id="event-end"
+                  name="event-end"
+                  type="datetime-local"
+                  required
+                  data-error="Informe a data e hora de fim."
+                />
+                <p class="error-message" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <span class="label">Tipo</span>
+                <div class="segmented-control" aria-label="Tipo do evento">
+                  <label class="segment">
+                    <input
+                      type="radio"
+                      name="event-type"
+                      value="presencial"
+                      checked
+                    />
+                    <span>Presencial</span>
+                  </label>
+                  <label class="segment">
+                    <input type="radio" name="event-type" value="online" />
+                    <span>Online</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="event-location">Local</label>
+                <input
+                  id="event-location"
+                  name="event-location"
+                  type="text"
+                  placeholder="Link ou endereço"
+                  required
+                  data-error="Informe o link ou endereço do evento."
+                />
+                <p class="error-message" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="event-description">Descrição</label>
+              <textarea
+                id="event-description"
+                name="event-description"
+                rows="5"
+                placeholder="Escreva sobre os detalhes do evento"
+                required
+                data-error="Descreva o evento."
+              ></textarea>
+              <p class="error-message" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1M8 16l-2 5 5-2 8.5-8.5a2.1 2.1 0 0 0-3-3L8 16Z"
+                />
+              </svg>
+              Personalização
+            </legend>
+
+            <div class="field">
+              <span class="label">Cor principal</span>
+              <div class="color-list" aria-label="Cor principal do convite">
+                <label class="color-option" style="--swatch: #59b2ff">
+                  <input
+                    type="radio"
+                    name="main-color"
+                    value="#59b2ff"
+                    checked
+                  />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #6a59ff">
+                  <input type="radio" name="main-color" value="#6a59ff" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #b259ff">
+                  <input type="radio" name="main-color" value="#b259ff" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #ff59f9">
+                  <input type="radio" name="main-color" value="#ff59f9" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #ff598b">
+                  <input type="radio" name="main-color" value="#ff598b" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #ff5959">
+                  <input type="radio" name="main-color" value="#ff5959" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #ff8b59">
+                  <input type="radio" name="main-color" value="#ff8b59" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #ffcd59">
+                  <input type="radio" name="main-color" value="#ffcd59" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #e1ff59">
+                  <input type="radio" name="main-color" value="#e1ff59" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #59ff91">
+                  <input type="radio" name="main-color" value="#59ff91" />
+                  <span></span>
+                </label>
+                <label class="color-option" style="--swatch: #59fff9">
+                  <input type="radio" name="main-color" value="#59fff9" />
+                  <span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">Tema do evento</span>
+              <div class="theme-grid" aria-label="Tema do evento">
+                <label class="theme-card">
+                  <input
+                    type="radio"
+                    name="event-theme"
+                    value="aniversario"
+                    checked
+                  />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/aniversario.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Aniversário</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="infantil" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/infantil.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Infantil</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="formatura" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/formatura.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Formatura</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="casamento" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/casamento.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Casamento</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="cha-de-bebe" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/cha-de-bebe.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Chá de bebê</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input
+                    type="radio"
+                    name="event-theme"
+                    value="cha-de-panela"
+                  />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/cha-de-panela.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Chá de panela</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="carnaval" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/carnaval.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Carnaval</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="pascoa" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/pascoa.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Páscoa</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="sao-joao" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/sao-joao.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">São João</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="halloween" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/halloween.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Halloween</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="natal" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/natal.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Natal</span>
+                  </span>
+                </label>
+                <label class="theme-card">
+                  <input type="radio" name="event-theme" value="outro" />
+                  <span class="theme-content">
+                    <img
+                      class="theme-preview"
+                      src="./assets/themes/outro.jpg"
+                      alt=""
+                    />
+                    <span class="theme-name">Outro</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-grid align-start">
+              <div class="field">
+                <span class="label">Estilo</span>
+                <label class="switch">
+                  <input id="style-mode" type="checkbox" checked />
+                  <span class="switch-track" aria-hidden="true">
+                    <span class="switch-thumb"></span>
+                  </span>
+                  <span id="style-mode-label">Escuro</span>
+                </label>
+              </div>
+
+              <div class="field">
+                <span class="label">Foto de capa</span>
+                <label class="file-control">
+                  <input
+                    id="cover-image"
+                    type="file"
+                    name="cover-image"
+                    accept="image/*"
+                  />
+                  <span class="file-button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 16V4M8 8l4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                      />
+                    </svg>
+                    Selecionar
+                  </span>
+                  <span id="file-name" class="file-name"
+                    >Nenhum arquivo selecionado</span
+                  >
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4V4ZM8 8h8M8 12h8M8 16h5" />
+              </svg>
+              Dados para contato
+            </legend>
+
+            <div class="field">
+              <label for="contact-name">Nome</label>
+              <input
+                id="contact-name"
+                name="contact-name"
+                type="text"
+                placeholder="Nome completo"
+                required
+                data-error="Informe o nome do responsável."
+              />
+              <p class="error-message" aria-live="polite"></p>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="contact-email">E-mail</label>
+                <input
+                  id="contact-email"
+                  name="contact-email"
+                  type="email"
+                  placeholder="exemplo@email.com"
+                  required
+                  data-error="Informe um e-mail de contato."
+                  data-type-error="Informe um e-mail válido."
+                />
+                <p class="error-message" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="contact-phone">Telefone</label>
+                <input
+                  id="contact-phone"
+                  name="contact-phone"
+                  type="tel"
+                  placeholder="(99) 99999-9999"
+                  pattern="^\(?[0-9]{2}\)?\s?[0-9]{4,5}-?[0-9]{4}$"
+                  required
+                  data-error="Informe um telefone de contato."
+                  data-type-error="Use o formato (99) 99999-9999."
+                />
+                <p class="error-message" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="terms">
+            <div class="field checkbox-field">
+              <label class="checkbox-line">
+                <input
                   id="terms"
                   name="terms"
                   type="checkbox"
                   required
+                  data-error="Você precisa aceitar os termos para continuar."
                 />
-                <p>
-                  Declaro que li e concordo com os
-                  <a href="#">Termos e Condições</a> e com a
-                  <a href="#">Política de Privacidade</a> da escola.
-                </p>
-              </div>
+                <span>
+                  Li e concordo com os
+                  <a href="#" aria-label="Termos e condições"
+                    >Termos e Condições</a
+                  >
+                  e com a
+                  <a href="#" aria-label="Política de privacidade"
+                    >Política de Privacidade</a
+                  >
+                </span>
+              </label>
+              <p class="error-message" aria-live="polite"></p>
+            </div>
 
-              <div class="actions">
-                <button class="button button-secondary" type="button">
-                  Salvar respostas
-                </button>
-                <button class="button button-primary" type="submit">
-                  Fazer matrícula
-                </button>
-              </div>
-            </form>
+            <label class="checkbox-line">
+              <input type="checkbox" name="email-updates" />
+              <span>Aceito receber atualizações e promoções por e-mail</span>
+            </label>
+
+            <label class="checkbox-line">
+              <input type="checkbox" name="sms-updates" />
+              <span>Aceito receber atualizações e promoções por SMS</span>
+            </label>
           </div>
-        </main>
 
-        <aside>
-          <div class="aside-container">
-            <header>
-              <img
-                class="brand-logo"
-                src="./Assets/logo.svg"
-                alt="Estrelas do Amanhã"
-              />
-              <h2>Porque cada momento de <span>aprendizado</span> conta</h2>
-              <p>
-                Inscreva seu filho em nossa escola e veja-o florescer em um
-                ambiente acolhedor, seguro e estimulante.
-              </p>
-            </header>
+          <p id="form-success" class="success-message" role="status" hidden>
+            Convite gerado com sucesso!
+          </p>
 
-            <img
-              class="hero-illustration"
-              src="./Assets/Illustration.svg"
-              alt="Ilustração de professora com crianças"
-            />
+          <div class="actions">
+            <button class="submit-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              Gerar convite
+            </button>
           </div>
-        </aside>
-      </div>
+        </form>
+      </main>
     </div>
+
+    <script>
+      const form = document.querySelector("#invite-form");
+      const successMessage = document.querySelector("#form-success");
+      const colorInputs = document.querySelectorAll('input[name="main-color"]');
+      const styleMode = document.querySelector("#style-mode");
+      const styleModeLabel = document.querySelector("#style-mode-label");
+      const coverImage = document.querySelector("#cover-image");
+      const fileName = document.querySelector("#file-name");
+      const previewCard = document.querySelector(".preview-card");
+      const eventStart = document.querySelector("#event-start");
+      const eventEnd = document.querySelector("#event-end");
+
+      function fieldMessage(input) {
+        if (input.validity.typeMismatch || input.validity.patternMismatch) {
+          return input.dataset.typeError || "Preencha este campo corretamente.";
+        }
+
+        return input.dataset.error || "Este campo é obrigatório.";
+      }
+
+      function setFieldError(input, message) {
+        const field = input.closest(".field");
+        const messageElement = field?.querySelector(".error-message");
+
+        input.setAttribute("aria-invalid", "true");
+        field?.classList.add("invalid");
+
+        if (messageElement) {
+          messageElement.textContent = message;
+        }
+      }
+
+      function clearFieldError(input) {
+        const field = input.closest(".field");
+        const messageElement = field?.querySelector(".error-message");
+
+        input.removeAttribute("aria-invalid");
+        field?.classList.remove("invalid");
+
+        if (messageElement) {
+          messageElement.textContent = "";
+        }
+      }
+
+      function validateInput(input) {
+        if (input.checkValidity()) {
+          clearFieldError(input);
+          return true;
+        }
+
+        setFieldError(input, fieldMessage(input));
+        return false;
+      }
+
+      function validateDates() {
+        if (!eventStart.value || !eventEnd.value) {
+          return true;
+        }
+
+        if (new Date(eventEnd.value) <= new Date(eventStart.value)) {
+          setFieldError(
+            eventEnd,
+            "A data de fim precisa ser depois da data de início.",
+          );
+          return false;
+        }
+
+        clearFieldError(eventEnd);
+        return true;
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        successMessage.hidden = true;
+
+        const requiredFields = Array.from(form.querySelectorAll("[required]"));
+        let firstInvalid = null;
+
+        requiredFields.forEach((input) => {
+          const isValid = validateInput(input);
+
+          if (!isValid && !firstInvalid) {
+            firstInvalid = input;
+          }
+        });
+
+        if (!firstInvalid && !validateDates()) {
+          firstInvalid = eventEnd;
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        form.reset();
+        document.documentElement.style.setProperty("--accent", "#59b2ff");
+        document.body.dataset.inviteStyle = "dark";
+        styleModeLabel.textContent = "Escuro";
+        fileName.textContent = "Nenhum arquivo selecionado";
+        previewCard.classList.remove("has-upload");
+        previewCard.style.removeProperty("--uploaded-cover");
+        successMessage.hidden = false;
+      });
+
+      form.addEventListener("input", (event) => {
+        const input = event.target;
+
+        if (input.matches("[required]")) {
+          validateInput(input);
+        }
+      });
+
+      form.addEventListener("change", (event) => {
+        const input = event.target;
+
+        if (input.matches("[required]")) {
+          validateInput(input);
+        }
+
+        if (input === eventStart || input === eventEnd) {
+          validateDates();
+        }
+      });
+
+      colorInputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          document.documentElement.style.setProperty("--accent", input.value);
+        });
+      });
+
+      styleMode.addEventListener("change", () => {
+        const isDark = styleMode.checked;
+
+        document.body.dataset.inviteStyle = isDark ? "dark" : "light";
+        styleModeLabel.textContent = isDark ? "Escuro" : "Claro";
+      });
+
+      coverImage.addEventListener("change", () => {
+        const file = coverImage.files[0];
+
+        if (!file) {
+          fileName.textContent = "Nenhum arquivo selecionado";
+          previewCard.classList.remove("has-upload");
+          previewCard.style.removeProperty("--uploaded-cover");
+          return;
+        }
+
+        fileName.textContent = file.name;
+
+        const reader = new FileReader();
+        reader.addEventListener("load", () => {
+          previewCard.style.setProperty(
+            "--uploaded-cover",
+            `url("${reader.result}")`,
+          );
+          previewCard.classList.add("has-upload");
+        });
+        reader.readAsDataURL(file);
+      });
+    </script>
   </body>
 </html>
